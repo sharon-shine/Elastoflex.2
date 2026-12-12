@@ -1,0 +1,69 @@
+/* Keep supporting copy readable at every breakpoint. */
+.hero-copy>p{font-size:16px}
+.product-image{aspect-ratio:1.4}
+.product-image img{object-fit:contain}
+.product-card>p{font-size:14px;min-height:45px}
+.product-topline .eyebrow,.feel-label{font-size:10px}
+.product-features span{font-size:11px}
+.product-features{min-height:51px}
+.product-bottom small,.product-bottom s{font-size:12px}
+.product-badge{font-size:11px}
+.section-heading p{font-size:15px}
+.promises strong{font-size:13px}
+.promises small{font-size:12px}
+.button{font-size:14px}
+.text-button{font-size:13px}
+.hero-note{font-size:12px}
+.science-details p{font-size:14px}
+.story-copy p{font-size:15px}
+.faq>div>p,.faq-list details p{font-size:14px}
+.faq-list summary{font-size:15px}
+.quiz-banner-copy p{font-size:14px}
+.footer-main>div>a:not(.brand),.footer-main>div>button{font-size:12px}
+.footer-main h3{font-size:13px}
+.footer-bottom{font-size:11px}
+.concept-note{font-size:10px}
+.size-options strong{font-size:12px}
+.size-options small{font-size:10px}
+.detail-note{font-size:11px}
+.detail-copy .micro-copy{font-size:10px!important}
+.compare-grid dt{font-size:12px}
+.compare-grid dd{font-size:14px}
+.search-results small{font-size:12px}
+.bag-item p{font-size:12px}
+.bag-reassurance{font-size:12px}
+.bag-total>small{font-size:11px}
+.remove{font-size:12px}
+@media(max-width:1250px) and (min-width:701px){
+  .promises strong{font-size:12px}.promises small{font-size:11px}
+  .hero-copy>p{font-size:15px}.hero-note{font-size:11px}
+  .hero-actions .button{font-size:13px}.hero-actions .text-button{font-size:12px}
+  .product-features{min-height:63px}.product-features span{font-size:10px}
+  .product-card>p{font-size:13px}.story-copy p{font-size:14px}
+}
+@media(max-width:700px){
+  .hero-copy>p{font-size:15px}.hero-actions .button{font-size:12px}
+  .hero-actions .text-button{font-size:11px}.hero-note{font-size:10px}
+  .promises strong{font-size:11px}.promises small{font-size:10px}
+  .section-heading p{font-size:13px}.section-heading .eyebrow{font-size:9px}
+  .compare-link{font-size:11px}.product-badge{font-size:11px}
+  .product-card>p{font-size:14px;min-height:0}.product-features{min-height:0}
+  .product-features span{font-size:11px}.product-topline .eyebrow{font-size:10px}
+  .feel-label{font-size:10px}.tabs button{font-size:11px;padding:10px}
+  .quiz-banner .eyebrow,.science-heading .eyebrow,.story-copy .eyebrow{font-size:9px}
+  .quiz-banner-copy p{font-size:13px}.science-details p,.story-copy p{font-size:14px}
+  .faq-list summary{font-size:14px}.faq-list details p,.faq>div>p{font-size:13px}
+  .faq .text-button{font-size:12px}.closing .eyebrow{font-size:10px}
+  .footer-main h3{font-size:12px}.footer-main>div>a:not(.brand),.footer-main>div>button{font-size:11px}
+  .footer-bottom{font-size:10px}.concept-note{font-size:9px}
+  .product-detail .size-options small{font-size:9px}
+  .story-photo{height:330px}.compare-grid dd{font-size:13px}
+}
+@media(max-width:370px){
+  .tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .hero-actions .button{font-size:11px}.hero-actions .text-button{font-size:10px}
+  .promises strong{font-size:10px}.promises small{font-size:9px}
+  .tabs button{font-size:10px;padding:9px 8px}
+  .compare-link{font-size:10px}.product-features span{font-size:10px}
+  .product-topline .eyebrow{font-size:9px}.feel-label{font-size:9px}
+}

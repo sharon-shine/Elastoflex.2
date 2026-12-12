@@ -1,0 +1,2 @@
+import Link from 'next/link';
+export default function NotFound() { return <main id="main" className="not-found-page section-wrap"><span className="eyebrow">A LITTLE OFF THE BEATEN PATH</span><h1>Let’s get you comfortable.</h1><p>We could not find that page. Your next good night is still here.</p><Link className="button primary" href="/shop">Explore mattresses</Link><Link className="text-button" href="/">Back home</Link></main>; }

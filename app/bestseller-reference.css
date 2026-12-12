@@ -1,0 +1,40 @@
+/* Best Sellers: follow the supplied image/rating/benefits/price card reference. */
+.bestseller-grid{gap:25px;align-items:stretch}
+.product-card.reference-bestseller{border:0;border-radius:23px;background:#fff;box-shadow:none;overflow:hidden;display:flex;flex-direction:column;animation:none}
+.product-card.reference-bestseller:hover{border:0;box-shadow:0 7px 24px #173b6c08}
+.bestseller-editorial-image{display:block;aspect-ratio:4/3;overflow:hidden;background:#e7eef7;flex-shrink:0}
+.bestseller-editorial-image img{width:100%;height:100%;object-fit:cover;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.bestseller-editorial-image:hover img{transform:scale(1.025)}
+.reference-card-copy{display:flex;flex:1;flex-direction:column;padding:27px 24px 25px;min-height:354px}
+.reference-bestseller .reference-card-rating{margin:0;min-height:23px;gap:8px;flex-wrap:nowrap;color:#203e67;font-size:15px;line-height:1.5}
+.reference-card-rating>svg{color:#2854cc;flex-shrink:0}
+.reference-bestseller .reference-card-rating>span:last-child{font-size:14px;color:#29466d;white-space:normal}
+.reference-bestseller .reference-card-rating>span>span{font-size:inherit;color:inherit}
+.product-card.reference-bestseller h3{font-size:25px;line-height:1.4;font-weight:600;letter-spacing:-.025em;margin:13px 0 0;color:#132f52}
+.reference-card-benefits{list-style:none;margin:11px 0 31px;padding:0;display:flex;flex-direction:column;gap:10px;flex:1}
+.reference-card-benefits li{display:flex;align-items:flex-start;gap:8px;font-size:14px;line-height:1.8;color:#64738d}
+.reference-card-benefits svg{margin-top:4px;color:#57708f;stroke-width:1.3;flex-shrink:0}
+.reference-card-footer{display:flex;align-items:center;justify-content:space-between;gap:14px;border-top:1px solid #dce3ed;padding-top:16px;margin-top:auto}
+.reference-card-price{min-width:0}
+.reference-card-mrp{display:flex;align-items:center;gap:9px;flex-wrap:wrap;line-height:1.6}
+.reference-card-mrp>span:first-child{font-size:12px;color:#8691a4;white-space:nowrap}
+.reference-card-mrp s{text-decoration-thickness:1px;font-weight:400}
+.reference-card-discount{font-size:9px;font-weight:600;color:#fff;background:#2854cc;border-radius:4px;padding:3px 5px;white-space:nowrap;line-height:1.5}
+.reference-card-sale{display:flex;gap:7px;align-items:baseline;flex-wrap:wrap;margin-top:2px;line-height:1.6}
+.reference-card-sale strong{font-size:23px;font-weight:650;letter-spacing:-.035em;color:#132f52;white-space:nowrap}
+.reference-card-sale small{font-size:11px;color:#536f92;white-space:nowrap}
+.reference-card-size{display:block;font-size:8px;line-height:1.7;color:#8090a7;letter-spacing:.015em;margin-top:1px}
+.reference-shop-button{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;min-height:47px;padding:12px 17px;border-radius:999px;background:#2854cc;color:#fff;font-size:12px;font-weight:500;line-height:1.4;transition:background .2s,box-shadow .2s}
+.reference-shop-button:hover{background:#173b6c;box-shadow:0 3px 9px #173b6c14}
+@media(min-width:1600px){.reference-card-copy{padding:29px 27px 27px}.reference-card-benefits li{font-size:14px}.reference-card-sale strong{font-size:25px}.reference-card-sale small{font-size:10px}.reference-shop-button{font-size:13px;padding:13px 20px}}
+@media(max-width:1250px){.reference-card-copy{padding:23px 20px 22px;min-height:370px}.product-card.reference-bestseller h3{font-size:23px}.reference-card-benefits li{font-size:12px}.reference-bestseller .reference-card-rating>span:last-child{font-size:12px}.reference-card-sale strong{font-size:22px}.reference-card-sale small{font-size:8px}.reference-card-footer{gap:10px}.reference-shop-button{font-size:11px;padding:12px 14px}.reference-card-mrp>span:first-child{font-size:11px}}
+@media(max-width:1100px) and (min-width:701px){
+ .bestseller-grid{gap:18px}.reference-card-copy{padding:20px 17px 21px;min-height:367px}.product-card.reference-bestseller h3{font-size:22px;line-height:1.35;margin-top:11px}.reference-bestseller .reference-card-rating{gap:6px}.reference-card-rating>svg{width:16px;height:16px}.reference-bestseller .reference-card-rating>span:last-child{font-size:10px}.reference-card-benefits{gap:9px;margin-top:13px;margin-bottom:27px}.reference-card-benefits li{font-size:11px;line-height:1.8;gap:6px}.reference-card-benefits svg{width:14px;height:14px;margin-top:3px}.reference-card-footer{gap:10px;flex-wrap:wrap;align-items:center;padding-top:15px}.reference-card-price{width:100%}.reference-card-mrp{gap:7px}.reference-card-mrp>span:first-child{font-size:10px}.reference-card-discount{font-size:8px;padding:2px 4px}.reference-card-sale strong{font-size:22px}.reference-card-sale small{font-size:8px}.reference-card-size{font-size:7px}.reference-shop-button{min-height:38px;padding:10px 17px;font-size:11px;margin-top:2px}
+}
+@media(max-width:700px){
+ .bestseller-grid{gap:25px}.product-card.reference-bestseller{border-radius:20px}.bestseller-editorial-image{aspect-ratio:4/3}.reference-card-copy{padding:24px 22px 24px;min-height:345px}.reference-bestseller .reference-card-rating{gap:7px;margin-top:0;min-height:22px}.reference-bestseller .reference-card-rating>span:last-child{font-size:13px}.reference-card-rating>svg{width:18px;height:18px}.product-card.reference-bestseller h3{font-size:25px;line-height:1.35;margin-top:12px}.reference-card-benefits{gap:10px;margin:12px 0 28px}.reference-card-benefits li{font-size:12px;line-height:1.8;gap:7px}.reference-card-benefits svg{margin-top:3px;width:16px;height:16px}.reference-card-footer{gap:10px;padding-top:16px}.reference-card-mrp{gap:7px}.reference-card-mrp>span:first-child{font-size:11px}.reference-card-discount{font-size:8px;padding:3px 4px}.reference-card-sale{gap:5px}.reference-card-sale strong{font-size:22px}.reference-card-sale small{font-size:8px}.reference-card-size{font-size:7px}.reference-shop-button{min-height:44px;font-size:11px;padding:12px 14px}
+}
+@media(max-width:370px){
+ .reference-card-copy{padding:21px 18px 22px;min-height:352px}.product-card.reference-bestseller h3{font-size:23px}.reference-bestseller .reference-card-rating>span:last-child{font-size:11px}.reference-card-benefits li{font-size:11px}.reference-card-footer{gap:8px;align-items:flex-end}.reference-card-mrp>span:first-child{font-size:10px}.reference-card-mrp{gap:5px}.reference-card-discount{font-size:7px}.reference-card-sale strong{font-size:21px}.reference-card-sale small{font-size:7px}.reference-shop-button{padding:11px 12px;font-size:10px;min-height:40px}
+}
+@media(prefers-reduced-motion:reduce){.bestseller-editorial-image img,.reference-shop-button{transition:none}.bestseller-editorial-image:hover img{transform:none}}

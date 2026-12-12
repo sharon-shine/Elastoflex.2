@@ -1,0 +1,117 @@
+/* Product-focused image treatment and the paired badge / ease-in overlay. */
+.hero-product-focus .hero-scene-image {
+  object-position: right center;
+}
+
+.hero-product-focus .hero-shade {
+  background:
+    linear-gradient(90deg, #0a2144fa 0%, #0a2144ef 24%, #0c284cc9 37%, #102f5966 52%, #102f5912 69%, transparent 84%),
+    linear-gradient(0deg, #0b254b4d 0%, transparent 38%);
+}
+
+.hero-product-focus .hero-comfort-layer {
+  bottom: 86px;
+  right: max(46px, calc((100vw - 1296px)/2));
+}
+
+.hero-ease-layer {
+  position: absolute;
+  right: 7%;
+  bottom: 235px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: clamp(65px, 7vw, 105px);
+  pointer-events: none;
+}
+
+.hero-ease-layer .hero-seal-layer {
+  position: relative;
+  inset: auto;
+  flex: 0 0 100px;
+  width: 100px;
+  height: 100px;
+  color: #fff;
+  translate: 0 .05em;
+}
+
+.hero-ease-layer .hero-seal { width: 100%; height: 100%; }
+.hero-ease-layer .hero-seal svg { transform-origin: center; }
+
+.hero-ease-layer .hero-whisper {
+  position: static;
+  display: block;
+  margin: 0;
+  font-size: inherit;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -.065em;
+  color: rgb(255 255 255 / 68%);
+  white-space: nowrap;
+}
+
+@media (max-width: 1100px) and (min-width: 701px) {
+  .hero.blue-hour-hero.hero-product-focus {
+    height: 1040px;
+    min-height: 0;
+    background: #0b2245;
+  }
+
+  .hero-product-focus .hero-copy {
+    height: auto;
+    display: block;
+    padding: 56px 40px 0;
+  }
+
+  .hero-product-focus .hero-copy>.hero-description { max-width: 470px; }
+  .hero-product-focus .hero-actions { max-width: none; flex-wrap: nowrap; }
+
+  .hero-product-focus .hero-scene {
+    inset: auto 0 -2%;
+    height: 55%;
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 100%);
+  }
+
+  .hero-product-focus .hero-shade {
+    background: linear-gradient(0deg, rgb(11 34 69 / 52%) 0%, rgb(11 34 69 / 34%) 18%, rgb(11 34 69 / 8%) 36%, transparent 55%);
+  }
+
+  .hero-ease-layer {
+    left: 40px;
+    right: auto;
+    bottom: 150px;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 64px;
+  }
+
+  .hero-ease-layer .hero-seal-layer { flex-basis: 78px; width: 78px; height: 78px; translate: none; }
+  .hero-product-focus .hero-comfort-layer { right: 32px; bottom: 76px; }
+}
+
+@media (max-width: 700px) {
+  .hero.blue-hour-hero.hero-product-focus { height: 1020px; background: #0b2245; }
+
+  .hero-product-focus .hero-scene {
+    inset: auto 0 -2%;
+    /* Extend the blend upward by 80px; its fully visible endpoint stays fixed. */
+    height: calc(62% + 80px);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 calc(22% + 62.4px), #000 100%);
+  }
+
+  .hero-product-focus .hero-shade {
+    background: linear-gradient(0deg, rgb(11 34 69 / 48%) 0%, rgb(11 34 69 / 28%) 18%, rgb(11 34 69 / 6%) 36%, transparent 55%);
+  }
+
+  .hero-product-focus .hero-comfort-layer { right: 22px; bottom: 76px; }
+  .hero-ease-layer { right: 22px; bottom: 215px; gap: 14px; font-size: clamp(50px, 14vw, 64px); }
+  .hero-ease-layer .hero-seal-layer { flex-basis: 78px; width: 78px; height: 78px; }
+}
+
+@media (max-width: 370px) {
+  .hero-product-focus .hero-comfort-layer { right: 18px; }
+  .hero-ease-layer { right: 18px; gap: 12px; font-size: 49px; }
+  .hero-ease-layer .hero-seal-layer { flex-basis: 68px; width: 68px; height: 68px; }
+}

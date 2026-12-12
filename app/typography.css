@@ -1,0 +1,73 @@
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  src: url('/fonts/plus-jakarta-sans.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  --display: 'Plus Jakarta Sans', Arial, sans-serif;
+  --body: 'Plus Jakarta Sans', Arial, sans-serif;
+}
+
+body { font-family: var(--body); }
+.blue-hour-hero h1 {
+  font-size: clamp(76px, 6.8vw, 100px);
+  font-weight: 600;
+  letter-spacing: -.065em;
+  line-height: 1.09;
+  max-width: 740px;
+  margin-bottom: 29px;
+}
+.hero-title-line { padding-bottom: .13em; margin-bottom: -.13em; }
+.section-heading h2,.science-heading h2,.story-copy h2,.faq h2,.closing h2 {
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.12;
+}
+.section-heading h2 { font-size: 54px; }
+.science-heading h2,.story-copy h2,.faq h2 { font-size: 45px; }
+.closing h2 { font-size: 56px; }
+.product-card h3 { font-weight: 600; font-size: 28px; letter-spacing: -.045em; }
+.quiz-banner h2 { font-size: 38px; line-height: 1.14; font-weight: 500; letter-spacing: -.055em; }
+.hero-comfort-card strong { font-size: 19px; font-weight: 500; letter-spacing: -.045em; }
+.hero-whisper { font-size: clamp(65px,7vw,105px); font-weight: 400; letter-spacing: -.065em; color: #e6efff30; }
+.detail-copy h3,.quiz-modal h3,.empty-state h3,.info-modal h3 { font-size: 32px; line-height: 1.2; font-weight: 500; letter-spacing: -.05em; }
+.brand>span { font-weight: 700; letter-spacing: -.065em; }
+.science-details h3 { font-weight: 500; letter-spacing: -.04em; }
+
+@media(max-width:1250px) and (min-width:701px) {
+  .blue-hour-hero h1 { font-size: 80px; }
+  .section-heading h2 { font-size: 47px; }
+  .science-heading h2,.story-copy h2,.faq h2 { font-size: 39px; }
+  .quiz-banner h2 { font-size: 32px; }
+  .hero-comfort-card strong { font-size: 18px; }
+  .product-card h3 { font-size: 25px; }
+}
+@media(max-width:1000px) and (min-width:701px) {
+  .blue-hour-hero h1 { font-size: 70px; }
+  .science-heading h2,.story-copy h2 { font-size: 35px; }
+  .quiz-banner h2 { font-size: 29px; }
+}
+@media(max-width:700px) {
+  .blue-hour-hero h1 { font-size: clamp(42px,13.2vw,64px); line-height: 1.13; letter-spacing: -.065em; margin-bottom: 27px; }
+  .section-heading h2 { font-size: 37px; }
+  .science-heading h2,.story-copy h2,.faq h2 { font-size: 33px; line-height: 1.16; }
+  .closing h2 { font-size: 40px; line-height: 1.15; }
+  .quiz-banner h2 { font-size: 32px; line-height: 1.14; }
+  .hero-comfort-card strong { font-size: 17px; }
+  .hero-whisper { font-size: 65px; }
+  .product-card h3 { font-size: 27px; }
+  .detail-copy h3,.quiz-modal h3,.empty-state h3,.info-modal h3 { font-size: 30px; }
+}
+@media(max-width:370px) {
+  .blue-hour-hero h1 { font-size: 42px; }
+  .blue-hour-hero .hero-actions { gap: 12px; }
+  .blue-hour-hero .hero-actions .primary { min-width: 148px; padding-left: 12px; padding-right: 12px; }
+  .section-heading h2 { font-size: 34px; }
+  .science-heading h2,.story-copy h2,.faq h2 { font-size: 30px; }
+  .quiz-banner h2 { font-size: 28px; }
+  .hero-comfort-card strong { font-size: 16px; }
+  .hero-whisper { font-size: 57px; }
+}

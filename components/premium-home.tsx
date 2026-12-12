@@ -1,0 +1,22 @@
+import Link from 'next/link';
+import { Icon } from './ui';
+
+export function PremiumHomeBenefits() {
+  return <section className="premium-benefits" aria-labelledby="premium-benefits-title"><div className="premium-section-intro"><span className="market-eyebrow">THE LITTLE THINGS. WELL CONSIDERED.</span><h2 id="premium-benefits-title">Comfort you can feel.<br/>Care in every layer.</h2><p>Good sleep starts with the details. Here are a few we’ve thought about, so you can simply settle in.</p></div><div className="premium-benefit-grid">{[
+    { icon:'leaf' as const,title:'Naturally responsive.',copy:'100% natural latex gently follows your contours, with a buoyant feel that moves with you.' },
+    { icon:'wind' as const,title:'Room to breathe.',copy:'An open-cell latex core and Climazone fabric make space for airflow and a comfortable sleeping climate.' },
+    { icon:'layers' as const,title:'Support, where it matters.',copy:'Seven considered zones balance cushioning at the shoulders with support through the middle.' },
+  ].map(item => <div key={item.title}><span><Icon name={item.icon} size={29}/></span><h3>{item.title}</h3><p>{item.copy}</p></div>)}</div></section>;
+}
+
+export function PremiumHomeFinder({onQuiz,onCompare}:{onQuiz:()=>void;onCompare:()=>void}) {
+  return <section className="premium-finder" aria-labelledby="premium-finder-title"><div className="premium-finder-art" aria-hidden="true"><span/><span/><span/><div><Icon name="moon" size={45}/></div><b>✦</b><i>✧</i></div><div className="premium-finder-copy"><span className="market-eyebrow">LET’S MAKE SLEEP PERSONAL</span><h2 id="premium-finder-title">Your perfect match is<br/>a few questions away.</h2><p>A side sleeper? A starfish? Find a feel that fits the way you rest.</p><div><span>3 simple questions</span><span>Medium or firmer comfort</span></div></div><div className="premium-finder-actions"><button className="market-buy-button" onClick={onQuiz}>Find my mattress<Icon name="chevron" size={16}/></button><button onClick={onCompare}>Compare the collection<Icon name="chevron" size={14}/></button><small>A little sleep clarity. No guesswork.</small></div></section>;
+}
+
+export function PremiumHomeStory() {
+  return <section className="premium-story" id="our-story" aria-labelledby="premium-story-title"><div className="premium-story-photo"><img src="/images/brochure/pegasus.webp" alt="An Elastoflex mattress with a dark upholstered bed and headboard in a calm bedroom" width="987" height="987" loading="lazy"/><span>MADE FOR THE NIGHTS.<br/>AND EVERYTHING AFTER.</span></div><div className="premium-story-copy"><span className="market-eyebrow">A BETTER EVERYDAY STARTS AT NIGHT</span><h2 id="premium-story-title">Life asks a lot of you.<br/>Your bed shouldn’t.</h2><p>We believe good sleep belongs in every home. So we’re making the choice simpler, the comfort more considered, and the whole experience a little more human.</p><p>No complicated jargon. No endless choices. Just natural latex comfort, thoughtful support, and a place to wake up ready for your world.</p><Link href="/our-story" className="market-text-link">A little about Elastoflex<Icon name="chevron" size={16}/></Link><div><Icon name="leaf" size={19}/><span>100% natural latex. From the inside out.</span></div></div></section>;
+}
+
+export function PremiumHomeClosing({onQuiz}:{onQuiz:()=>void}) {
+  return <section className="premium-closing" aria-labelledby="premium-closing-title"><img className="premium-closing-background" src="/images/closing-background.webp" alt="" width="2720" height="1530" loading="lazy"/><img className="premium-closing-mattress" src="/images/closing-mattress.png" alt="A floating white mattress above soft blue cushioning, an Elastoflex campaign illustration" width="2720" height="1530" loading="lazy"/><div className="premium-closing-copy"><span className="market-eyebrow">HERE’S TO WAKING UP WELL</span><h2 id="premium-closing-title">Your better morning<br/><em>starts here.</em></h2><p>A softer landing at the end of the day.<br/>A mattress that feels like you.</p><div><Link className="market-buy-button" href="/shop">Discover your comfort<Icon name="chevron" size={16}/></Link><button onClick={onQuiz}>Help me find my mattress<Icon name="chevron" size={14}/></button></div></div><div className="premium-closing-details"><span><Icon name="layers" size={18}/>Comfort in every layer</span><span><Icon name="moon" size={18}/>Made for your kind of rest</span><Link href="/contact">A little guidance? Let’s talk<Icon name="chevron" size={14}/></Link></div></section>;
+}

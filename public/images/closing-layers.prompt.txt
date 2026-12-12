@@ -1,0 +1,4 @@
+Built-in image_gen edits of floating-mattress-blue.webp.
+Foreground: Extract only the white floating quilted mattress onto transparency; preserve original perspective, canvas and placement.
+Background: Remove only the floating mattress and fill with matching sky and blue cushion terrain; preserve framing and colors.
+Both exported on matching 2720x1530 canvases for shared cover cropping.

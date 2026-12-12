@@ -1,0 +1,73 @@
+import assert from 'node:assert/strict';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium,expect} from '@playwright/test';
+await mkdir('.qa',{recursive:true});
+const browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'msedge'}:{})});
+const page=await browser.newPage({viewport:{width:1440,height:1000}});
+const url=process.env.STORE_URL||'http://127.0.0.1:3000';
+const errors=[],checks=[];page.on('pageerror',e=>errors.push(e.message));
+const pass=name=>{checks.push(name);console.log('PASS '+name);};
+async function screenshot(locator,path){await locator.scrollIntoViewIfNeeded();await page.waitForTimeout(900);await page.evaluate(()=>{document.querySelector('.header').style.visibility='hidden';document.querySelector('.skip-link').style.visibility='hidden';document.activeElement?.blur();});await locator.screenshot({path});await page.evaluate(()=>{document.querySelector('.header').style.visibility='';document.querySelector('.skip-link').style.visibility='';});}
+try{
+ await page.goto(url,{waitUntil:'networkidle'});
+ const collection=page.locator('#all-products');
+ await collection.scrollIntoViewIfNeeded();
+ await expect(collection.locator('.catalog-card')).toHaveCount(9);
+ await expect(collection.locator('.catalog-feature-list li')).toHaveCount(18);
+ await expect(collection.locator('.catalog-offer-ribbon')).toHaveCount(9);
+ await expect(collection.locator('.catalog-price-discount')).toHaveCount(9);
+ await expect(collection.locator('.catalog-select-size')).toHaveCount(9);
+ await expect(collection.locator('.catalog-save-button')).toHaveCount(9);
+ for(const img of await collection.locator('.product-image img').all())assert((await img.getAttribute('src')).includes('catalog-room-'));
+ await page.evaluate(()=>document.querySelectorAll('img').forEach(image=>image.loading='eager'));
+ await page.evaluate(()=>Promise.all([...document.images].map(image=>image.decode())));
+ pass('All nine reference cards have new bedroom photos, offer badges, two feature icons, ratings, favourites and Select Size');
+ await collection.getByRole('button',{name:'Save The Original to favourites',exact:true}).click();
+ await expect(collection.getByRole('button',{name:'Remove The Original from favourites',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.reload({waitUntil:'networkidle'});
+ await expect(collection.getByRole('button',{name:'Remove The Original from favourites',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.goto(url+'/shop',{waitUntil:'networkidle'});
+ await expect(page.getByRole('button',{name:'Remove The Original from favourites',exact:true})).toHaveAttribute('aria-pressed','true');
+ await page.getByRole('button',{name:'Remove The Original from favourites',exact:true}).click();
+ await page.getByRole('button',{name:'Select size for Cool Drift',exact:true}).click();
+ const dialog=page.getByRole('dialog');
+ await expect(dialog.getByRole('heading',{name:'Cool Drift',exact:true})).toBeVisible();
+ await dialog.getByRole('button',{name:/^King/}).click();
+ await dialog.getByRole('button',{name:'Add to bag',exact:true}).click();
+ await expect(page.getByRole('dialog').locator('.bag-item p')).toContainText('King');
+ await page.keyboard.press('Escape');
+ pass('Favourites persist across reload/routes; Select Size opens real options and adds the chosen size to the shared bag');
+ await page.goto(url,{waitUntil:'networkidle'});
+ const band=await page.locator('.bestseller-card-band').evaluate(el=>({left:el.getBoundingClientRect().left,width:el.getBoundingClientRect().width,viewport:innerWidth,bg:getComputedStyle(el).backgroundColor}));
+ assert(Math.abs(band.left)<1&&Math.abs(band.width-band.viewport)<1&&band.bg==='rgb(242, 246, 252)');
+ await expect(page.locator('.bestsellers>.section-heading')).toHaveCSS('background-color','rgba(0, 0, 0, 0)');
+ pass('Best Seller blue band fills the viewport behind cards only, while the heading remains on white');
+ await page.locator('.testimonials').scrollIntoViewIfNeeded();
+ await page.getByRole('button',{name:'Pause reviews',exact:true}).click();
+ const review=page.locator('.review-card').first();
+ const dimensions=await review.evaluate(el=>({width:el.getBoundingClientRect().width,height:el.getBoundingClientRect().height,content:el.querySelector('.review-card-content').clientHeight,scroll:el.querySelector('.review-card-content').scrollHeight,avatar:el.querySelector('.review-avatar').getBoundingClientRect().width,name:parseFloat(getComputedStyle(el.querySelector('.review-person strong')).fontSize)}));
+ assert(dimensions.width>=540&&dimensions.height<=185&&dimensions.avatar>=48&&dimensions.name>=15);
+ for(const card of await page.locator('.review-card').all())assert(await card.evaluate(el=>el.querySelector('.review-card-content').scrollHeight<=el.querySelector('.review-card-content').clientHeight+1),'Review content should fit without clipping');
+ await expect(page.locator('.testimonials')).toHaveCSS('background-image','none');
+ pass('Testimonials are 560×180px with 48px avatars, complete text and a plain background');
+ await screenshot(page.locator('.testimonials'),'.qa/compact-reviews-1440.png');
+ await screenshot(page.locator('.bestsellers'),'.qa/bestseller-card-band-1440.png');
+ await screenshot(collection,'.qa/catalog-reference-1440.png');
+ for(const width of [1024,768,390,320]){
+  await page.setViewportSize({width,height:900});
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Overflow at ${width}`);
+  for(const card of await collection.locator('.catalog-card').all())assert(await card.evaluate(el=>el.scrollWidth<=el.clientWidth+1),`Card overflow at ${width}`);
+  if(width===768||width===390){await screenshot(collection,`.qa/catalog-reference-${width}.png`);await screenshot(page.locator('.testimonials'),`.qa/compact-reviews-${width}.png`);await screenshot(page.locator('.bestsellers'),`.qa/bestseller-card-band-${width}.png`);}
+ }
+ pass('Catalog, review strip and card-only band fit desktop, tablet and small mobile screens');
+ await page.goto(url+'/our-story',{waitUntil:'networkidle'});
+ await expect(page.locator('.testimonials-story .review-card').first()).toBeVisible();
+ await expect(page.locator('.testimonials-story')).toHaveCSS('background-image','none');
+ await page.emulateMedia({reducedMotion:'reduce'});
+ await expect(page.locator('.review-marquee-track').first()).toHaveCSS('animation-name','none');
+ await expect(page.locator('.marquee-copy').first()).toBeHidden();
+ assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ pass('Our Story shares the compact reviews on a plain background; reduced-motion layout remains usable');
+ assert.deepEqual(errors,[]);pass('No browser runtime errors');
+ await writeFile('.qa/catalog-refresh-results.json',JSON.stringify({checks,dimensions,errors},null,2));
+}finally{await browser.close();}

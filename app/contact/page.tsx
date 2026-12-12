@@ -1,0 +1,6 @@
+import type { Metadata } from 'next';
+import { ContactForm } from '../../components/contact-form';
+export const metadata: Metadata = { title: 'Contact Thomson Elastomers | Elastoflex', description: 'Contact Elastoflex in Kottayam, Kerala for mattress sizing, delivery, product details and support.' };
+export default function Contact() {
+  return <main id="main" className="market-main market-contact"><div className="market-container"><div className="market-contact-intro"><h1>Let’s find your kind of comfort.</h1><p>Questions about sizes, latex comfort or delivery? Get in touch with Thomson Elastomers.</p></div><div className="market-contact-layout"><section className="market-contact-info"><h2>Talk to Elastoflex</h2><div><h3>Call our team</h3><a href="tel:+919447741642">+91 94477 41642</a><br/><a href="tel:+919495941642">+91 94959 41642</a></div><div><h3>Email</h3><a href="mailto:thomsonelastomers@gmail.com">thomsonelastomers@gmail.com</a></div><div><h3>Find us</h3><p>Thomson Elastomers<br/>A/125, Industrial Development Plot<br/>Poovanthuruth, Kottayam<br/>Kerala – 686 012</p></div><p className="market-footnote">Contact details are supplied in the Elastoflex brochure. Please confirm current availability and final pricing with the team.</p></section><ContactForm/></div></div></main>;
+}
