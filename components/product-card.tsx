@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import Image from 'next/image';
 import { money, type Product } from '../lib/catalog';
 import { Icon } from './ui';
 import { useStore } from './store-provider';
@@ -10,7 +11,7 @@ export function ProductCard({ product }: { product: Product; featured?: boolean 
   const discount = Math.round((1 - product.price / product.oldPrice) * 100);
   return <article className="market-product">
     <div className="market-product-visual">
-      <Link href={`/products/${product.id}`} aria-label={`View ${product.name}`}><img src={product.image} alt={`${product.name} from the Elastoflex collection. Bedroom styling and base shown for illustration.`} width="988" height="988" loading="lazy"/></Link>
+      <Link href={`/products/${product.id}`} aria-label={`View ${product.name}`}><Image src={product.image} alt={`${product.name} from the Elastoflex collection. Bedroom styling and base shown for illustration.`} width={988} height={988} sizes="(max-width: 700px) 50vw, (max-width: 1100px) 25vw, 330px"/></Link>
       <span className="market-product-badge">{product.tag === '100% NATURAL LATEX' ? <><Icon name="leaf" size={11}/>Natural latex</> : product.category}</span>
       <button className={`market-save ${saved ? 'saved' : ''}`} aria-label={`${saved ? 'Remove' : 'Save'} ${product.name} ${saved ? 'from' : 'to'} favourites`} aria-pressed={saved} onClick={() => toggleSavedProduct(product.id)}><Icon name="heart" size={18}/></button>
     </div>

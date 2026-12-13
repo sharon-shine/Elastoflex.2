@@ -12,7 +12,8 @@
     "verify:reviews": "node scripts/verify-reviews.mjs",
     "verify:catalog-refresh": "node scripts/verify-catalog-refresh.mjs",
     "verify:testimonial-photo": "node scripts/verify-testimonial-photo.mjs",
-    "verify:shopping": "node scripts/verify-shopping.mjs"
+    "verify:shopping": "node scripts/verify-shopping.mjs",
+    "verify:banners": "node scripts/verify-banners.mjs"
   },
   "dependencies": {
     "@gsap/react": "2.1.2",

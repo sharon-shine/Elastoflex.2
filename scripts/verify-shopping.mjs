@@ -15,15 +15,20 @@ const visit=async path=>{await page.goto(url+path,{waitUntil:'networkidle'});};
 const closeDialog=async()=>{await page.keyboard.press('Escape');await expect(page.getByRole('dialog')).toHaveCount(0);};
 const noOverflow=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Page must not scroll horizontally: ${page.url()} at ${(await page.viewportSize()).width}px`);
 try {
- for(const width of (process.env.SHOPPING_SKIP_LAYOUT ? [] : [1440,900,390,360,320])){
+ for(const width of (process.env.SHOPPING_SKIP_LAYOUT ? [] : [1440,900,700,430,390,360,320])){
   await page.setViewportSize({width,height:width>700?1000:844});
   for(const [path,name] of [['/','home'],['/shop','shop'],['/products/luminous','product'],['/our-story','story'],['/contact','contact']]){
    await visit(path);await noOverflow();
    assert(await page.locator('h1').count()===1,'One page heading');
    if(name==='home'){
-    await expect(page.locator('.market-home-grid .market-product')).toHaveCount(6);
-    const firstPrice=await page.locator('.premium-hero-product').boundingBox();
+    await expect(page.locator('.market-home-grid .market-product')).toHaveCount(4);
+    const firstPrice=await page.locator('.storefront-hero-shop').boundingBox();
     if([1440,390].includes(width))assert(firstPrice.y+firstPrice.height<(width>700?900:844),'Hero product price and shopping link visible on first screen');
+    if(width<=700){
+     const card=await page.locator('.market-home-grid .market-product').first().boundingBox();
+     assert(card.y<760,'Mattress photographs begin on the first mobile screen');
+     assert.equal(await page.locator('.market-home-grid').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length),2);
+    }
    }
    if(name==='shop')await expect(page.locator('.market-catalog-grid .market-product')).toHaveCount(9);
    if(width<=700 && name==='shop'){
@@ -36,12 +41,12 @@ try {
    if([1440,390].includes(width))await page.screenshot({path:`.qa/shopping-${name}-${width}.png`});
   }
  }
- if(!process.env.SHOPPING_SKIP_LAYOUT)pass('Home, listing, product, story and contact layouts at five widths; first-screen prices and two-column mobile listings');
+ if(!process.env.SHOPPING_SKIP_LAYOUT)pass('Home, listing, product, story and contact layouts at seven widths; first-screen prices and two-column mobile listings');
  await page.setViewportSize({width:1440,height:1000});await visit('/');
  await page.getByRole('button',{name:'Show collection 2',exact:true}).click();
  await expect(page.locator('.market-promo-copy h2')).toContainText('More comfort.');
  await page.getByRole('button',{name:'Show collection 1',exact:true}).click();
- await expect(page.getByRole('heading',{level:1})).toContainText('Better nights.');
+ await expect(page.getByRole('heading',{level:1})).toContainText(/Better sleep\.|Better support\.|Your room\.|Pure comfort\./);
  for(const selector of ['.premium-benefits','.premium-finder','.premium-story','.market-science','.testimonials','.premium-closing'])await expect(page.locator(selector)).toBeVisible();
  await page.getByRole('button',{name:'Pause reviews',exact:true}).click();
  await expect(page.locator('.review-marquee-track').first()).toHaveCSS('animation-play-state','paused');
@@ -121,6 +126,47 @@ try {
  for(const option of ['On my side','Soft & cushioning','The full upgrade'])await page.getByRole('dialog').getByRole('button',{name:option,exact:true}).click();
  await expect(page.getByRole('dialog')).toContainText('Sirius');await closeDialog();
  pass('Mobile filter sheet, navigation and mattress finder work');
+ await visit('/');
+ const comfortChoices=page.getByRole('group',{name:'Choose mattress comfort',exact:true});
+ await comfortChoices.getByRole('button',{name:'Medium',exact:true}).click();
+ await expect(page.locator('.market-home-grid .market-product')).toHaveCount(2);
+ await expect(page.locator('.market-home-grid')).toContainText('Luminous');
+ await expect(page.locator('.market-home-grid')).toContainText('Polaris');
+ await comfortChoices.getByRole('button',{name:'Firmer',exact:true}).click();
+ await expect(page.locator('.market-home-grid .market-product')).toHaveCount(2);
+ await expect(page.locator('.market-home-grid')).toContainText('Universe');
+ await comfortChoices.getByRole('button',{name:'All comfort',exact:true}).click();
+ await expect(page.locator('.market-home-grid .market-product')).toHaveCount(4);
+ await page.getByRole('tab',{name:'7-zone support',exact:true}).click();
+ await expect(page.locator('.comfort-craft img')).toHaveAttribute('src',/latex-core\.webp/);
+ await expect(page.locator('#material-story')).toContainText('Support that knows');
+ await page.getByRole('tab',{name:'7-zone support',exact:true}).press('ArrowRight');
+ await expect(page.getByRole('tab',{name:'Breathable cover',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('#material-story')).toContainText('Climazone');
+ await page.getByRole('tab',{name:'Breathable cover',exact:true}).press('Home');
+ await expect(page.getByRole('tab',{name:'Natural latex',exact:true})).toHaveAttribute('aria-selected','true');
+ await expect(page.locator('.comfort-craft img')).toBeVisible();
+ pass('Homepage comfort filters show the correct products; material imagery, copy and accessible tabs update together');
+ for(const width of [320,390,700]){
+  await page.setViewportSize({width,height:844});await visit('/shop');
+  const toggle=page.getByRole('button',{name:'Open product search',exact:true});await toggle.click();
+  const search=page.getByRole('textbox',{name:'Search products, comfort and more',exact:true});
+  await expect(search).toBeFocused();await noOverflow();
+  await search.press('Escape');await expect(toggle).toBeFocused();await expect(search).toBeHidden();
+  await toggle.click();await search.fill('Polaris');await search.press('Enter');
+  await page.waitForURL('**/shop?q=Polaris');
+  await expect(page.locator('.market-catalog-grid .market-product')).toHaveCount(1);
+  await expect(page.getByRole('button',{name:'Open product search',exact:true})).toHaveAttribute('aria-expanded','false');
+  await noOverflow();
+ }
+ pass('Mobile search opens with focus, closes with Escape, returns focus and navigates at 320, 390 and 700 px');
+ await page.setViewportSize({width:390,height:844});await visit('/products/luminous');
+ await page.getByRole('button',{name:'King 150 × 200 cm',exact:true}).click();
+ await page.getByRole('button',{name:/^Buy now/}).click();
+ await expect(page.getByRole('dialog')).toContainText('32,835');await noOverflow();
+ const checkoutButton=page.getByRole('button',{name:'Complete demo checkout',exact:true});
+ await checkoutButton.scrollIntoViewIfNeeded();await expect(checkoutButton).toBeInViewport();await closeDialog();
+ pass('Mobile Buy now carries the selected size price into a usable checkout sheet');
  for(const id of ['luminous','universe','polaris','vega','sirius','pegasus','topper','adjustable','headboard']){
   await visit('/products/'+id);
   for(const src of await page.locator('.market-thumbnails img').evaluateAll(imgs=>imgs.map(i=>i.getAttribute('src')))){
@@ -131,6 +177,20 @@ try {
  await page.emulateMedia({reducedMotion:'reduce'});await visit('/');await noOverflow();
  await expect(page.locator('.review-marquee-track').first()).toHaveCSS('animation-name','none');
  await expect(page.getByRole('heading',{level:1})).toBeVisible();
+ const touchContext=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+ try {
+  const touchPage=await touchContext.newPage();
+  await touchPage.goto(url,{waitUntil:'networkidle'});
+  const touchFeel=touchPage.getByRole('group',{name:'Choose mattress comfort',exact:true}).getByRole('button',{name:'Medium',exact:true});
+  await touchFeel.tap();
+  await expect(touchPage.locator('.market-home-grid .market-product')).toHaveCount(2);
+  await touchPage.locator('.market-home-grid').getByRole('link',{name:'View Luminous',exact:true}).tap();
+  await expect(touchPage.locator('h1')).toContainText('Luminous');
+  await touchPage.getByRole('button',{name:/^Buy now/}).tap();
+  await expect(touchPage.getByRole('dialog')).toContainText('Demo checkout');
+  assert(await touchPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  pass('Native phone touch: choose comfort, open a product and Buy now without page overflow');
+ } finally {await touchContext.close();}
  assert.deepEqual(errors,[]);assert.deepEqual(failedImages,[]);
  await writeFile('.qa/shopping-results.json',JSON.stringify({checks,errors,failedImages},null,2));
  pass('Reduced motion, no browser errors and no missing brochure images');

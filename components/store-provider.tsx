@@ -1,5 +1,5 @@
 'use client';
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, useRef, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { Icon, Brand, Modal } from './ui';
@@ -35,6 +35,9 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [bagOpen, setBagOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [mobileSearchOpen,setMobileSearchOpen] = useState(false);
+  const mobileSearchInput = useRef<HTMLInputElement>(null);
+  const mobileSearchToggle = useRef<HTMLButtonElement>(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [quizOpen, setQuizOpen] = useState(false);
   const [quizStep, setQuizStep] = useState(0);
@@ -101,16 +104,17 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   return <StoreContext.Provider value={{ startQuiz, openProduct, quickView, addItem, buyNow, showCompare: () => setCompareOpen(true), showInfo: setInfo, savedProducts, toggleSavedProduct }}>
     <Link className="skip-link" href="#main">Skip to content</Link>
     <div className="market-topline"><span><Icon name="leaf" size={13}/> Naturally better sleep. 100% natural latex.</span><span>Client preview · Sample prices & offers</span></div>
-    <header className="market-header">
+    <header className={`market-header ${mobileSearchOpen ? 'mobile-search-open' : ''}`}>
       <div className="market-header-inner">
         <button className="icon-button market-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Icon name="menu"/></button>
         <Brand/>
-        <form className="market-search" role="search" onSubmit={event => { event.preventDefault(); router.push('/shop' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); }}>
+        <form id="site-product-search" className="market-search" role="search" onKeyDown={event => {if(event.key === "Escape"){setMobileSearchOpen(false);mobileSearchToggle.current?.focus();}}} onSubmit={event => { event.preventDefault(); setMobileSearchOpen(false); router.push('/shop' + (query.trim() ? '?q=' + encodeURIComponent(query.trim()) : '')); }}>
           <button type="submit" aria-label="Search products"><Icon name="search" size={21}/></button>
-          <input aria-label="Search products, comfort and more" placeholder="Search mattresses, toppers and more" value={query} onChange={event => setQuery(event.target.value)}/>
+          <input ref={mobileSearchInput} aria-label="Search products, comfort and more" placeholder="Search mattresses, toppers and more" value={query} onChange={event => setQuery(event.target.value)}/>
           {query && <button type="button" onClick={() => setQuery('')} aria-label="Clear search"><Icon name="close" size={17}/></button>}
         </form>
         <div className="market-header-actions">
+          <button ref={mobileSearchToggle} className="market-mobile-search-toggle" aria-label={mobileSearchOpen ? 'Close product search' : 'Open product search'} aria-expanded={mobileSearchOpen} aria-controls="site-product-search" onClick={() => {setMobileSearchOpen(value => !value);if(!mobileSearchOpen)requestAnimationFrame(() => mobileSearchInput.current?.focus());}}><Icon name={mobileSearchOpen?'close':'search'} size={21}/></button>
           <Link className="market-help" href="/contact"><Icon name="heart" size={21}/><span>Need help?</span></Link>
           <button className="market-quiz-link" onClick={startQuiz}>Find my mattress<Icon name="chevron" size={14}/></button>
           <button className="market-cart" aria-label={`Open shopping cart, ${count} ${count === 1 ? 'item' : 'items'}`} onClick={() => { setDirectPurchase(null); setBagOpen(true); setCheckout(false); setCheckoutDone(false); }}><span><Icon name="bag" size={23}/><b>{count}</b></span><span>Cart</span></button>

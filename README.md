@@ -1,6 +1,6 @@
 # Elastoflex storefront
 
-A shopping-focused client preview for Elastoflex by Thomson Elastomers. The layout follows the supplied Flipkart desktop and mobile references while using the navy, white and green Elastoflex identity from the client’s brochure.
+A shopping-focused client preview for Elastoflex by Thomson Elastomers. The storefront combines purchase-first browsing with a mattress campaign and the navy, blue and green Elastoflex identity from the client’s brochure.
 
 ## Run locally
 
@@ -16,10 +16,11 @@ Open http://127.0.0.1:3000. For a production preview, run `npm run build` and th
 ```sh
 npm run typecheck
 npm run verify:shopping
+npm run verify:banners
 npm run build
 ```
 
-The shopping check runs against an already-running local server, using Microsoft Edge on Windows. It checks five viewport widths (320, 360, 390, 900 and 1440 px), first-screen hero product pricing, search, combined filters, sorting, favourites, product galleries, keyboard tabs, live size pricing, cart persistence, quantity totals, mobile filter/navigation sheets, the mattress finder and demo checkout. Screenshots and results are saved in the ignored `.qa` directory. Set `STORE_URL` to test a different local port or preview.
+The shopping check runs against an already-running local server, using Microsoft Edge on Windows. It checks seven viewport widths (320, 360, 390, 430, 700, 900 and 1440 px), first-screen hero pricing and mobile product visibility, mobile search focus and dismissal, homepage comfort filters, material tabs, combined shop filters, sorting, favourites, product galleries, live size pricing, cart persistence, quantity totals, mobile filter/navigation sheets, the mattress finder and demo checkout. A touch-enabled phone context checks comfort selection, product navigation and Buy now. Screenshots and results are saved in the ignored `.qa` directory. Set `STORE_URL` to test a different local port or preview.
 
 The older `verify:*` scripts cover the previous editorial demo design; `verify` and `verify:shopping` are the current storefront checks.
 
@@ -37,9 +38,19 @@ The source is the client-supplied Adobe Acrobat brochure: https://acrobat.adobe.
 
 ## Premium homepage
 
-The homepage combines the previous brand-led design with the current shopping flow: a lifestyle hero with an immediate product-price link, category shortcuts and brochure product cards, supporting campaign offers, natural-latex benefits, the three-question mattress finder, the original “Life asks a lot of you” story, seven-zone sleep science, the sample-review marquee, FAQs and the floating-mattress closing invitation. The shop listing and product-detail layouts stay focused on buying. Home is linked explicitly in desktop and mobile navigation.
+The homepage opens with a four-banner campaign carousel: the sleeping woman, a feature-focused latex cutaway, a generated morning bedroom and a generated material close-up. Each has its own headline, with clear collection pricing and a consistently positioned Shop mattresses action. The second banner highlights seven-zone support, natural latex and the Climazone cover; it replaces the repeated floating-mattress image. A curated four-product selection follows, with working Medium/Firmer comfort filters and a link to all six mattresses. Three category tiles, supporting campaign offers, natural-latex benefits, the three-question mattress finder, the original “Life asks a lot of you” story, material exploration, the sample-review marquee, FAQs and the closing invitation complete the page. Brochure photographs identify actual products; campaign imagery is described as illustration. Home is linked explicitly in desktop and mobile navigation.
+
+The sleeping-woman banner is first on every visit. Banners slide and fade automatically every three seconds when images are ready, including after a manual selection or swipe. As requested, there is no pause/play button and hover, keyboard focus and offscreen scrolling do not stop rotation. Position indicators, progress bars, direct selection, keyboard arrows/Home/End and mobile swipes remain. Reduced-motion preferences remove slide travel while automatic changes continue; hidden browser tabs suspend the timer until visible again. `verify:banners` checks a complete phone autoplay loop, continued rotation after interaction, keyboard and native touch controls, four banner layouts at four widths, and reduced motion. Generated WebP assets, exact prompts and provenance are in `public/images/banners/`.
 
 Review scrolling pauses on hover, focus or the Pause button. Reduced-motion preferences stop animation and allow manual horizontal scrolling. All restored purchase, quiz, comparison and contact links remain functional.
+
+## Mobile experience
+
+At 700 px and below, the homepage uses an aligned logo and icon header, expandable product search, and a single campaign canvas with the headline above the mattress. The opening price and shopping button stay together. Both the curated home collection and the full shop use two-column product browsing, with the first home product photographs visible in the opening screen. Locally hosted Manrope and DM Sans provide a consistent type scale; home content shares the same horizontal margins.
+
+The materials section lets shoppers explore natural latex, seven-zone support and the breathable cover through real brochure detail photographs and keyboard-accessible tabs. Story, benefits, the finder, reviews and the closing campaign remain part of the homepage. Product pages use a larger gallery, clearer size choices and a fixed purchase bar. Motion respects reduced-motion preferences, and purchase controls accommodate phone safe areas.
+
+Campaign and product-card images use Next.js responsive image delivery. The browser receives a size appropriate for its viewport and pixel density, and the hero is preloaded. Original source artwork and lossless brochure extractions remain in `public/images/`.
 
 ## Shopping behaviour
 
